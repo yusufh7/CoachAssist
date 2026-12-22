@@ -2,7 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Premium Coaching Platform Design System */
+/* Touchline workspace design tokens */
 
 
 @layer base {
@@ -10,24 +10,24 @@
     /* Core Brand Colors */
     --primary: 151 72% 28%;
     --primary-foreground: 0 0% 100%;
-    --primary-hover: 142 76% 32%;
-    --primary-light: 142 76% 45%;
-    --primary-lighter: 142 46% 85%;
+    --primary-hover: 151 72% 23%;
+    --primary-light: 151 55% 38%;
+    --primary-lighter: 151 40% 88%;
     
     /* Surface Colors */
     --background: 0 0% 99%;
     --foreground: 147 16% 11%;
     --card: 0 0% 100%;
-    --card-foreground: 220 13% 9%;
+    --card-foreground: 147 16% 11%;
     
     /* Interactive Colors */
-    --secondary: 142 25% 95%;
-    --secondary-foreground: 142 76% 25%;
-    --accent: 142 25% 92%;
-    --accent-foreground: 142 76% 25%;
+    --secondary: 151 30% 95%;
+    --secondary-foreground: 151 72% 22%;
+    --accent: 151 30% 92%;
+    --accent-foreground: 151 72% 22%;
     
     /* Status Colors */
-    --success: 142 76% 36%;
+    --success: 151 72% 28%;
     --success-foreground: 0 0% 100%;
     --warning: 46 86% 62%;
     --warning-foreground: 147 16% 11%;
@@ -35,23 +35,23 @@
     --destructive-foreground: 0 0% 100%;
     
     /* Neutral Colors */
-    --muted: 220 14% 96%;
-    --muted-foreground: 220 9% 46%;
-    --border: 220 13% 91%;
-    --input: 220 13% 91%;
-    --ring: 142 76% 36%;
+    --muted: 147 12% 96%;
+    --muted-foreground: 147 8% 36%;
+    --border: 147 12% 88%;
+    --input: 147 10% 80%;
+    --ring: 151 72% 28%;
     
     /* Gradients */
-    --gradient-primary: linear-gradient(135deg, hsl(142 76% 36%), hsl(142 76% 45%));
-    --gradient-surface: linear-gradient(180deg, hsl(0 0% 100%), hsl(220 14% 98%));
-    --gradient-hero: linear-gradient(135deg, hsl(142 76% 36% / 0.95), hsl(142 76% 25% / 0.95));
+    --gradient-primary: linear-gradient(135deg, hsl(151 72% 28%), hsl(151 55% 38%));
+    --gradient-surface: linear-gradient(180deg, hsl(0 0% 100%), hsl(147 12% 98%));
+    --gradient-hero: linear-gradient(135deg, hsl(151 72% 28% / 0.95), hsl(151 72% 20% / 0.95));
     
     /* Shadows */
     --shadow-sm: 0 1px 2px 0 hsl(220 13% 9% / 0.05);
     --shadow-md: 0 4px 6px -1px hsl(220 13% 9% / 0.1), 0 2px 4px -2px hsl(220 13% 9% / 0.1);
     --shadow-lg: 0 10px 15px -3px hsl(220 13% 9% / 0.1), 0 4px 6px -4px hsl(220 13% 9% / 0.1);
     --shadow-xl: 0 20px 25px -5px hsl(220 13% 9% / 0.1), 0 8px 10px -6px hsl(220 13% 9% / 0.1);
-    --shadow-premium: 0 25px 50px -12px hsl(142 76% 36% / 0.25);
+    --shadow-premium: 0 25px 50px -12px hsl(151 72% 28% / 0.25);
     
     /* Typography */
     --font-sans: 'Figtree', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -65,17 +65,17 @@
 
     --sidebar-foreground: 0 0% 100%;
 
-    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary: 46 86% 62%;
 
-    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-primary-foreground: 147 16% 11%;
 
     --sidebar-accent: 147 16% 20%;
 
     --sidebar-accent-foreground: 0 0% 100%;
 
-    --sidebar-border: 220 13% 91%;
+    --sidebar-border: 147 16% 22%;
 
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --sidebar-ring: 46 86% 62%;
   }
 
   .dark {
@@ -159,48 +159,6 @@
 }
 
 @layer components {
-  /* Premium Button Styles */
-  .btn-hero {
-    @apply bg-gradient-to-r from-primary to-primary-light text-primary-foreground font-semibold;
-    @apply shadow-lg hover:shadow-xl transition-all duration-300;
-    @apply hover:scale-105 hover:from-primary-hover hover:to-primary;
-    @apply focus:ring-4 focus:ring-primary/30;
-  }
-  
-  .btn-premium {
-    @apply relative overflow-hidden bg-gradient-to-r from-primary to-primary-light;
-    @apply text-primary-foreground font-medium shadow-lg;
-    @apply before:absolute before:inset-0 before:bg-gradient-to-r before:from-white/0 before:via-white/20 before:to-white/0;
-    @apply before:translate-x-[-100%] hover:before:translate-x-[100%] before:transition-transform before:duration-700;
-    @apply transition-all duration-300 hover:shadow-premium hover:scale-105;
-  }
-  
-  /* Premium Card Styles */
-  .card-premium {
-    @apply bg-card border border-border/50 shadow-md hover:shadow-xl;
-    @apply transition-all duration-300 hover:-translate-y-2 hover:border-primary/30;
-    @apply relative overflow-hidden;
-  }
-  
-  .card-premium::before {
-    @apply absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0;
-    @apply transition-opacity duration-300;
-    content: '';
-  }
-  
-  .card-premium:hover::before {
-    @apply opacity-100;
-  }
-  
-  /* Glass Effects */
-  .glass {
-    @apply bg-white/80 backdrop-blur-xl border border-white/20 shadow-xl;
-  }
-  
-  .glass-dark {
-    @apply bg-card/80 backdrop-blur-xl border border-white/10 shadow-xl;
-  }
-  
   /* Animation Classes */
   .animate-fade-in-up {
     animation: fadeInUp 0.6s ease-out forwards;
@@ -274,7 +232,7 @@
 
 /* Selection */
 ::selection {
-  @apply bg-primary/20 text-primary-foreground;
+  @apply bg-primary/20 text-foreground;
 }
 @media print {
   .no-print { display: none !important; }

@@ -14,10 +14,10 @@ interface Props {
 const SessionPhase = ({ phase, phaseIndex, onCustomizeActivity, renderAdjustment }: Props) => (
   <section className="border-t border-border pt-6">
     <div className="mb-6">
-      <h3 className="text-xl font-semibold flex flex-wrap gap-3 items-center justify-between">
+      <h2 className="text-xl font-semibold flex flex-wrap gap-3 items-center justify-between">
         {phase.name}
         <Badge variant="outline">{phase.duration} minutes</Badge>
-      </h3>
+      </h2>
     </div>
     <div>
       <div className="space-y-6">

@@ -1,72 +1,47 @@
-
-import React from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Clock, Users, Target } from 'lucide-react';
+import type { SessionPlan, TeamInput } from '@/lib/sessionGenerator';
 
-const SessionOverview = ({ sessionPlan, teamData }) => {
+const SessionOverview = ({ sessionPlan, teamData }: { sessionPlan: SessionPlan; teamData: TeamInput }) => {
+  const stats = [
+    { icon: Clock, value: `${sessionPlan.duration} min`, label: 'Total time' },
+    { icon: Users, value: teamData.playerCount, label: 'Players' },
+    { icon: Target, value: sessionPlan.phases.length, label: 'Phases' },
+  ];
   return (
-    <div className="space-y-6">
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
-        <Card>
-          <CardContent className="p-6 text-center">
-            <Clock className="w-8 h-8 text-green-600 mx-auto mb-2" />
-            <div className="text-2xl font-bold">{sessionPlan.duration} min</div>
-            <div className="text-sm text-gray-600">Total Duration</div>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardContent className="p-6 text-center">
-            <Users className="w-8 h-8 text-blue-600 mx-auto mb-2" />
-            <div className="text-2xl font-bold">{teamData.playerCount}</div>
-            <div className="text-sm text-gray-600">Players</div>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardContent className="p-6 text-center">
-            <Target className="w-8 h-8 text-purple-600 mx-auto mb-2" />
-            <div className="text-2xl font-bold">{sessionPlan.phases.length}</div>
-            <div className="text-sm text-gray-600">Training Phases</div>
-          </CardContent>
-        </Card>
-      </div>
-
-      <Card>
-        <CardHeader>
-          <CardTitle>Session Objectives</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="flex flex-wrap gap-2">
-            {sessionPlan.objectives.map((objective, index) => (
-              <Badge key={index} variant="outline" className="text-sm">
-                {objective}
-              </Badge>
-            ))}
+    <div className="space-y-8">
+      <dl className="grid grid-cols-3 border-y border-border divide-x divide-border">
+        {stats.map(s => (
+          <div key={s.label} className="py-5 px-3 sm:px-6">
+            <dt className="flex items-center gap-2 text-sm text-muted-foreground"><s.icon className="w-4 h-4 text-primary" aria-hidden="true" />{s.label}</dt>
+            <dd className="font-heading text-2xl sm:text-3xl font-semibold mt-1 tabular-nums">{s.value}</dd>
           </div>
-        </CardContent>
-      </Card>
+        ))}
+      </dl>
 
-      <Card>
-        <CardHeader>
-          <CardTitle>Session Timeline</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="space-y-4">
-            {sessionPlan.phases.map((phase, index) => (
-              <div key={index} className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
-                <div>
-                  <h4 className="font-semibold">{phase.name}</h4>
-                  <p className="text-sm text-gray-600">{phase.activities.length} activities</p>
-                </div>
-                <div className="text-right">
-                  <div className="font-semibold">{phase.duration} min</div>
-                  <div className="text-sm text-gray-600">Duration</div>
-                </div>
+      <section aria-labelledby="objectives-heading">
+        <h2 id="objectives-heading" className="text-xl font-semibold mb-3">Session objectives</h2>
+        <ul className="flex flex-wrap gap-2">
+          {sessionPlan.objectives.map((objective, index) => (
+            <li key={index}><Badge variant="outline" className="text-sm font-normal py-1">{objective}</Badge></li>
+          ))}
+        </ul>
+      </section>
+
+      <section aria-labelledby="timeline-heading">
+        <h2 id="timeline-heading" className="text-xl font-semibold mb-3">Session timeline</h2>
+        <ol className="border-y border-border divide-y divide-border">
+          {sessionPlan.phases.map((phase, index) => (
+            <li key={index} className="flex items-center justify-between gap-4 py-4">
+              <div className="min-w-0">
+                <h3 className="font-semibold break-words">{phase.name}</h3>
+                <p className="text-sm text-muted-foreground">{phase.activities.length} {phase.activities.length === 1 ? 'practice' : 'practices'}</p>
               </div>
-            ))}
-          </div>
-        </CardContent>
-      </Card>
+              <span className="font-heading text-lg font-semibold tabular-nums shrink-0">{phase.duration} min</span>
+            </li>
+          ))}
+        </ol>
+      </section>
     </div>
   );
 };

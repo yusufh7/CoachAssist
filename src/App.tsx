@@ -17,6 +17,7 @@ const BlockPlanner = lazy(() => import('./pages/BlockPlanner'));
 const Journal = lazy(() => import('./pages/Journal'));
 const AccountRecovery = lazy(() => import('./pages/AccountRecovery'));
 
+import WorkspaceLayout from './components/WorkspaceLayout';
 const Legal = lazy(() => import('./pages/Legal'));
 const queryClient = new QueryClient();
 
@@ -37,16 +38,18 @@ const App = () => (
       <BrowserRouter>
         <Suspense fallback={<p className="p-8 text-muted-foreground">Loading…</p>}>
         <Routes>
-          <Route path="/" element={<Index />} />
-          <Route path="/plan" element={<TeamSetup />} />
-          <Route path="/session/:id" element={<SessionPlanner />} />
+          <Route element={<WorkspaceLayout />}>
+            <Route path="/" element={<Index />} />
+            <Route path="/plan" element={<TeamSetup />} />
+            <Route path="/session/:id" element={<SessionPlanner />} />
+            <Route path="/sessions" element={<MySessions />} />
+            <Route path="/block" element={<BlockPlanner />} />
+            <Route path="/journal" element={<Journal />} />
+            <Route path="/library" element={<LibraryRoute />} />
+            <Route path="/account" element={<AccountRoute />} />
+          </Route>
           <Route path="/session/:id/print" element={<PrintSession />} />
           <Route path="/session/:id/coach" element={<CoachMode />} />
-          <Route path="/sessions" element={<MySessions />} />
-          <Route path="/block" element={<BlockPlanner />} />
-          <Route path="/journal" element={<Journal />} />
-          <Route path="/library" element={<LibraryRoute />} />
-          <Route path="/account" element={<AccountRoute />} />
           <Route path="/account/recovery" element={<AccountRecovery />} />
           <Route path="/privacy" element={<Legal kind="privacy" />} />
           <Route path="/terms" element={<Legal kind="terms" />} />

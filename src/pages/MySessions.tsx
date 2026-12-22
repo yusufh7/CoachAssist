@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Search, Plus, Copy, Trash2, ClipboardList, ArrowLeft, Play, Pencil } from 'lucide-react';
+import { Search, Plus, Copy, Trash2, ClipboardList, Play, Pencil } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { AlertDialog, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/components/ui/alert-dialog';
@@ -38,7 +38,7 @@ export default function MySessions() {
     catch (e) { toast({ title: 'Could not delete session', description: e instanceof Error ? e.message : '', variant: 'destructive' }); } finally { setBusy(null); }
   };
   if (loading) return <p className="p-8">Loading…</p>;
-  return <div className="min-h-screen bg-background"><header className="border-b border-border"><div className="max-w-5xl mx-auto px-4 py-4 flex justify-between gap-3"><Button asChild variant="ghost"><Link to="/"><ArrowLeft />Home</Link></Button><Button asChild variant="outline"><Link to="/account">My account</Link></Button></div></header>
+  return <div className="bg-background">
     <main className="max-w-5xl mx-auto px-4 py-8 space-y-6"><div className="flex flex-wrap justify-between items-center gap-4"><h1 className="text-3xl font-bold">My sessions</h1><div className="flex gap-2 flex-wrap"><Button asChild variant="outline"><Link to="/block">Plan a block</Link></Button><Button asChild><Link to="/plan"><Plus />New session</Link></Button></div></div>
       {!user ? <div className="py-12 space-y-4"><ClipboardList className="h-10 w-10 text-primary" /><p>Sign in to save and manage your sessions.</p><Button asChild><Link to="/account">Sign in / create account</Link></Button></div> : <>
         <div className="relative"><Search className="absolute left-3 top-3 w-5 h-5 text-muted-foreground" /><Input aria-label="Search sessions" placeholder="Search by session, team or goal" value={query} onChange={e => setQuery(e.target.value)} className="pl-10 h-11" /></div>

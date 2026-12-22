@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { NotebookPen, Star, Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import WorkspaceNav from '@/components/WorkspaceNav';
 import { useAuth } from '@/hooks/useAuth';
 import { useToast } from '@/hooks/use-toast';
 import { deleteReflection, listReflections, reflectionsThisWeek, type Reflection } from '@/lib/reflections';
@@ -20,8 +19,8 @@ export default function Journal() {
   };
   const avg = rows?.length ? (rows.reduce((s, r) => s + r.rating, 0) / rows.length).toFixed(1) : null;
   return (
-    <div className="min-h-screen bg-background"><WorkspaceNav />
-      <main className="lg:ml-60 px-4 sm:px-8 py-8 max-w-4xl space-y-6">
+    <div className="bg-background">
+      <main className="px-4 sm:px-8 py-8 max-w-4xl space-y-6">
         <div><h1 className="text-3xl font-heading font-bold flex items-center gap-2"><NotebookPen className="text-primary" />Coaching journal</h1>
           <p className="text-muted-foreground">Your session debriefs in one place. Add one from the bottom of any saved session.</p></div>
         {loading ? <p className="text-muted-foreground">Loading…</p> : !user ? (

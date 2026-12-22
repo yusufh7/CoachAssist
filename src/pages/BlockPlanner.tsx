@@ -61,7 +61,7 @@ export default function BlockPlanner() {
     } catch (e) { setError(e instanceof Error ? e.message : 'Could not complete the block.'); } finally { setBusy(false); }
   };
   const locked = Boolean(prepared);
-  return <div className="min-h-screen bg-background"><header className="border-b border-border"><div className="max-w-3xl mx-auto px-4 py-4"><Button asChild variant="ghost"><Link to="/sessions"><ArrowLeft />My sessions</Link></Button></div></header><main className="max-w-3xl mx-auto px-4 py-8 space-y-6"><h1 className="text-3xl font-bold">Plan a training block</h1>
+  return <div className="min-h-dvh bg-background"><header className="border-b border-border"><div className="max-w-3xl mx-auto px-4 py-4"><Button asChild variant="ghost"><Link to="/sessions"><ArrowLeft />My sessions</Link></Button></div></header><main className="max-w-3xl mx-auto px-4 py-8 space-y-6"><h1 className="text-3xl font-bold">Plan a training block</h1>
     {loading ? <p>Loading…</p> : !user ? <><p>Sign in to save your training block.</p><Button asChild><Link to="/account">Sign in / create account</Link></Button></> : <>
       <div className="space-y-2"><Label htmlFor="block-team">Team</Label><Select value={selected} onValueChange={setSelected} disabled={locked}><SelectTrigger id="block-team"><SelectValue placeholder="Select team" /></SelectTrigger><SelectContent>{teams.map(t => <SelectItem key={t.id} value={t.id}>{t.input.teamName}{t.id === 'source' ? ' (current session)' : ''}</SelectItem>)}</SelectContent></Select></div>
       {!teams.length && <Button asChild variant="outline"><Link to="/plan">Set up a team and session</Link></Button>}

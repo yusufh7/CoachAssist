@@ -64,7 +64,7 @@ const SessionPlanner = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center text-muted-foreground gap-2">
+      <div className="min-h-dvh flex items-center justify-center text-muted-foreground gap-2">
         <Loader2 className="w-5 h-5 animate-spin" /> Loading session...
       </div>
     );
@@ -72,7 +72,7 @@ const SessionPlanner = () => {
 
   if (error || !stored) {
     return (
-      <div className="min-h-screen flex items-center justify-center p-4">
+      <div className="min-h-dvh flex items-center justify-center p-4">
         <div className="w-full max-w-sm bg-card rounded-2xl shadow-xl p-8 text-center border border-destructive/30">
           <AlertCircle className="w-12 h-12 text-destructive mx-auto mb-4" />
           <h3 className="text-xl font-semibold mb-3">Session unavailable</h3>
@@ -98,7 +98,7 @@ const SessionPlanner = () => {
   const triggerCls = "rounded-md whitespace-nowrap px-4 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground font-medium";
 
   return (
-    <div className="min-h-screen bg-gradient-surface">
+    <div className="bg-background">
       <header className="bg-card border-b border-border sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
           <Button variant="ghost" onClick={() => (window.history.length > 1 ? navigate(-1) : navigate('/'))}>

@@ -49,7 +49,7 @@ const ActivityCustomizer = ({ activity, onSave, onCancel }: Props) => {
   };
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-dvh bg-background">
       <header className="bg-card border-b border-border">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-center justify-between min-h-16 py-3 gap-3">

@@ -8,7 +8,7 @@ import type { Activity } from '@/lib/sessionGenerator';
 const ListBlock = ({ title, items }: { title: string; items?: string[] }) =>
   items && items.length ? (
     <div>
-      <h5 className="font-medium mb-2">{title}</h5>
+      <h4 className="font-medium mb-2">{title}</h4>
       <ul className="list-disc list-inside space-y-1 text-muted-foreground">
         {items.map((x, i) => <li key={i}>{x}</li>)}
       </ul>
@@ -18,7 +18,7 @@ const ListBlock = ({ title, items }: { title: string; items?: string[] }) =>
 const ActivityCard = ({ activity, phaseIndex, activityIndex, onCustomize, adjustment }: { activity: Activity; phaseIndex: number; activityIndex: number; onCustomize?: (p: number, a: number) => void; adjustment?: React.ReactNode }) => (
   <div className="border rounded-lg p-4 sm:p-6">
     <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-      <h4 className="text-lg font-semibold">{activity.name}</h4>
+      <h3 className="text-lg font-semibold">{activity.name}</h3>
       <div className="flex items-center gap-2">
         <Badge>{activity.duration} min</Badge>
         {onCustomize && (
@@ -33,16 +33,16 @@ const ActivityCard = ({ activity, phaseIndex, activityIndex, onCustomize, adjust
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
       <div className="space-y-4">
         <div>
-          <h5 className="font-medium mb-2">Description</h5>
+          <h4 className="font-medium mb-2">Description</h4>
           <p className="text-muted-foreground">{activity.description}</p>
         </div>
         <div>
-          <h5 className="font-medium mb-2">Setup</h5>
+          <h4 className="font-medium mb-2">Setup</h4>
           <p className="text-muted-foreground">{activity.setup}</p>
         </div>
         {activity.equipment && (
           <div>
-            <h5 className="font-medium mb-2">Equipment</h5>
+            <h4 className="font-medium mb-2">Equipment</h4>
             <p className="text-muted-foreground">{activity.equipment}</p>
           </div>
         )}

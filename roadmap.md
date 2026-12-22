@@ -21,7 +21,9 @@
 - [ ] Phase 4: complete library content and provenance review; entries are honestly labelled themes until verified
 - [ ] Phase 4: final policy/contact pages need operator identity, contact details and retention decisions; no legal facts invented
 - [ ] Phase 4: email confirmation/reset delivery and physical-device wake lock remain unverified
-- [ ] Phase 4: remaining accessibility, offline access and analytics audit
+- [x] Phase 4: one shared workspace layout (menu, skip link, footer) on every working page; palette tokens aligned to Touchline; heading order, text selection contrast and phone menu fixed
+- [ ] Phase 4: offline access for saved sessions (not built)
+- [ ] Phase 4: wider accessibility pass on account, library and planning forms
 - [x] Fix heading false-positive and avoid slow second AI attempts; every age group U7–U18 + adult
 - [x] Theme chips, generation stages, print disclaimer, privacy/terms pages and footer, route code-splitting
 - [ ] Privacy-friendly analytics events (needs decision on what to store)
