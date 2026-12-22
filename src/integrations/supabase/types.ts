@@ -21,6 +21,7 @@ export type Database = {
           ip_hash: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -35,6 +36,22 @@ export type Database = {
         }
         Relationships: []
       }
+      anonymous_usage_counts: {
+        Row: {
+          event_count: number
+          event_name: string
+        }
+        ComputedFields: never
+        Insert: {
+          event_count?: number
+          event_name: string
+        }
+        Update: {
+          event_count?: number
+          event_name?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           created_at: string
@@ -43,6 +60,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           display_name?: string | null
@@ -72,6 +90,7 @@ export type Database = {
           user_id: string
           went_well: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           delivered_on?: string
@@ -121,6 +140,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           age_group?: string | null
           created_at?: string
@@ -156,19 +176,20 @@ export type Database = {
           created_at: string
           id: string
           is_public: boolean
-          plan: Json
-          team_data: Json
+          plan: NonNullable<Json>
+          team_data: NonNullable<Json>
           team_id: string | null
           title: string
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
           is_public?: boolean
-          plan?: Json
-          team_data?: Json
+          plan?: NonNullable<Json>
+          team_data?: NonNullable<Json>
           team_id?: string | null
           title: string
           updated_at?: string
@@ -178,8 +199,8 @@ export type Database = {
           created_at?: string
           id?: string
           is_public?: boolean
-          plan?: Json
-          team_data?: Json
+          plan?: NonNullable<Json>
+          team_data?: NonNullable<Json>
           team_id?: string | null
           title?: string
           updated_at?: string
@@ -200,6 +221,14 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      increment_anonymous_usage: {
+        Args: { p_event_name: string }
+        Returns: undefined
+      }
+      record_session_generated: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       reserve_ai_usage: {
         Args: { p_ip_hash: string; p_user_id: string }
         Returns: boolean

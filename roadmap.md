@@ -19,13 +19,13 @@
 - [ ] New request: fix confirmed QA issues before Phase 4
 - [x] New request: begin Phase 4 Touchline workspace redesign (home, planning, library and session views; Outfit/Figtree)
 - [ ] Phase 4: complete library content and provenance review; entries are honestly labelled themes until verified
-- [ ] Phase 4: final policy/contact pages name CoachAssist as operator; actual contact email remains
-- [ ] Add automatic deletion of accounts with no sign-in for 12 months, including saved coaching data
-- [ ] Replace general visitor analytics with anonymous aggregate counts of sessions generated, saved and debriefed
+- [x] Phase 4: final policy/contact pages name CoachAssist as operator, publish the supplied contact email, and explain retention and anonymous counts
+- [x] Add automatic deletion of accounts with no sign-in for 12 months, including saved coaching data (daily managed schedule active; first real run not observed)
+- [x] Replace general visitor analytics with anonymous aggregate counts of sessions generated, saved and debriefed; live counter behaviour verified and test increments removed
 - [ ] Phase 4: email confirmation/reset delivery and physical-device wake lock remain unverified
 - [x] Phase 4: one shared workspace layout (menu, skip link, footer) on every working page; palette tokens aligned to Touchline; heading order, text selection contrast and phone menu fixed
 - [ ] Phase 4: offline access for saved sessions (not built)
 - [ ] Phase 4: wider accessibility pass on account, library and planning forms
 - [x] Fix heading false-positive and avoid slow second AI attempts; every age group U7–U18 + adult
 - [x] Theme chips, generation stages, print disclaimer, privacy/terms pages and footer, route code-splitting
-- [ ] Privacy-friendly analytics events (needs decision on what to store)
+- [x] Privacy-friendly analytics: anonymous generated/saved/debriefed totals only; general visitor and click analytics off

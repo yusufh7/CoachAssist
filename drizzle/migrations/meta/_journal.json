@@ -36,6 +36,20 @@
       "when": 1794827017791,
       "tag": "0004_session_reflections",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1797969838931,
+      "tag": "0005_anonymous_usage_counts",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1797969972624,
+      "tag": "0006_restrict_usage_trigger_functions",
+      "breakpoints": true
     }
   ]
 }

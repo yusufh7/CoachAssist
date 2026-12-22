@@ -10,7 +10,7 @@ type LegalSection = {
 const CONTENT: Record<'privacy' | 'terms', { title: string; intro: string; sections: LegalSection[] }> = {
   privacy: {
     title: 'Privacy',
-    intro: 'CoachAssist runs CoachAssist. This page explains what information the service uses and who receives it.',
+    intro: 'CoachAssist is the operator of this service. This page explains what information the service uses and who receives it.',
     sections: [
       {
         heading: 'Your account and coaching content',
@@ -32,20 +32,10 @@ const CONTENT: Record<'privacy' | 'terms', { title: string; intro: string; secti
         ],
       },
       {
-        heading: 'Visitor analytics',
+        heading: 'Anonymous usage counts',
         paragraphs: [
-          'Lovable’s analytics uses no cookies, stores nothing on your device, does not keep IP addresses and does not identify you.',
-          <>
-            Lovable collects this data for us.{' '}
-            <a className="text-primary underline" href="https://lovable.dev/privacy" target="_blank" rel="noreferrer">
-              Lovable’s privacy policy
-            </a>{' '}
-            explains how it handles it.
-          </>,
-          'It records the pages visited, where visitors came from, their country, browser, operating system and device type, how long they stay, how fast pages load, errors, and which buttons and links they click.',
-          'Detailed data is kept for 90 days and daily summaries for a year.',
-          'We record clicks and other actions for every visitor, unless your browser sends a Global Privacy Control signal.',
-          'We count basic visit statistics for every visitor: pages visited, time on page, page speed and errors. This uses no cookies and does not identify you.',
+          'CoachAssist keeps total counts of sessions generated, sessions saved and debriefs first saved. Updating an existing debrief does not add another count.',
+          'These totals contain no name, email address, account ID, IP address or coaching content, and they are not linked to you. General visitor analytics and click tracking are turned off.',
         ],
       },
       {
@@ -57,20 +47,23 @@ const CONTENT: Record<'privacy' | 'terms', { title: string; intro: string; secti
       {
         heading: 'How long coaching data is kept',
         paragraphs: [
-          'CoachAssist has not yet confirmed how long saved sessions and account details will be kept. This section will be updated when that decision has been made.',
+          'Accounts with no sign-in for 12 months are deleted, along with their saved teams, training sessions and journal reflections. The automatic clean-up runs daily.',
         ],
       },
       {
         heading: 'Contact',
         paragraphs: [
-          'For questions about your data or the service, contact CoachAssist. The public contact email address is still being confirmed.',
+          <>
+            For questions about your data or the service, email CoachAssist at{' '}
+            <a className="text-primary underline break-all" href="mailto:yusuf.smartsportfc@gmail.com">yusuf.smartsportfc@gmail.com</a>.
+          </>,
         ],
       },
     ],
   },
   terms: {
     title: 'Terms of use',
-    intro: 'CoachAssist provides the CoachAssist service. By using it, you agree to use the coaching guidance responsibly.',
+    intro: 'These terms govern your use of CoachAssist. By using it, you agree to use the coaching guidance responsibly.',
     sections: [
       {
         heading: 'Coaching guidance',
@@ -90,7 +83,10 @@ const CONTENT: Record<'privacy' | 'terms', { title: string; intro: string; secti
       {
         heading: 'Contact',
         paragraphs: [
-          'For questions about the service, contact CoachAssist. The public contact email address is still being confirmed.',
+          <>
+            For questions about the service, email CoachAssist at{' '}
+            <a className="text-primary underline break-all" href="mailto:yusuf.smartsportfc@gmail.com">yusuf.smartsportfc@gmail.com</a>.
+          </>,
         ],
       },
     ],
@@ -107,8 +103,8 @@ export default function Legal({ kind }: { kind: 'privacy' | 'terms' }) {
         <p className="text-muted-foreground leading-relaxed">{content.intro}</p>
       </div>
       {content.sections.map((section) => (
-        <section key={section.heading} className="space-y-3" aria-labelledby={`${kind}-${section.heading.toLowerCase().replaceAll(' ', '-')}`}>
-          <h2 id={`${kind}-${section.heading.toLowerCase().replaceAll(' ', '-')}`} className="text-xl font-semibold">{section.heading}</h2>
+        <section key={section.heading} className="space-y-3" aria-labelledby={`${kind}-${section.heading.toLowerCase().replace(/ /g, '-')}`}>
+          <h2 id={`${kind}-${section.heading.toLowerCase().replace(/ /g, '-')}`} className="text-xl font-semibold">{section.heading}</h2>
           {section.paragraphs.map((paragraph, index) => (
             <p key={index} className="text-muted-foreground leading-relaxed">{paragraph}</p>
           ))}

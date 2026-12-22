@@ -18,3 +18,5 @@
 - Manual practice layout edits invalidate coordinates, area and allocation through a tested helper; why: old diagrams must never imply an edited organisation is accurate.
 - Session reflections live in `session_reflections` (one per session per coach, owner-only RLS) with validation in `src/lib/reflections.ts`; why: debriefs feed goal measurement and must stay private.
 - Working pages render inside the `WorkspaceLayout` route (menu, skip link, footer); Coach Mode, print, legal and recovery stay outside it; why: one consistent shell without distracting pitchside or printed views.
+- Product measurement stores only aggregate generated/saved/debriefed totals in `anonymous_usage_counts`; generation uses `record_session_generated`, while insert triggers count saves and first debriefs; why: usage counts must never identify a coach or double-count debrief edits.
+- `cleanup-inactive-accounts` runs from the managed daily schedule and removes app data before deleting accounts inactive for 12 calendar months; why: retention must be automatic and retryable without exposing account details.

@@ -10,6 +10,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { loadSession, createSession } from '@/lib/sessionStore';
 import { blockInputs } from '@/lib/delivery';
 import { generateAiPlan } from '@/lib/aiClient';
+import { recordSessionGenerated } from '@/lib/anonymousUsage';
 import type { TeamInput } from '@/lib/sessionGenerator';
 
 export default function BlockPlanner() {
@@ -54,6 +55,7 @@ export default function BlockPlanner() {
       for (let i = results.length; i < inputs.length; i++) {
         const result = await generateAiPlan(inputs[i]);
         if (!result.plan) throw new Error(result.error || 'Planning paused. Your completed sessions are saved; retry to continue.');
+        void recordSessionGenerated();
         const title = `${theme.trim()} — Session ${i + 1} of ${inputs.length}`;
         const id = await createSession(user.id, selected === 'source' ? null : selected, inputs[i], { ...result.plan, title });
         completed.push({ id, title }); setResults([...completed]); persist();
